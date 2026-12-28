@@ -1,0 +1,44 @@
+pipeline {
+	agent any
+	
+
+	stages {
+	    stage('Fetch code') {
+            steps {
+               git branch: 'electron', url: 'https://github.com/waghmareswapnil21/vprofile-project.git'
+            }
+
+	    }
+
+
+	    stage('Build'){
+	        steps{
+	           sh 'mvn install -DskipTests'
+	        }
+
+	        post {
+	           success {
+	              echo 'Now Archiving it...'
+	              archiveArtifacts artifacts: '**/target/*.war'
+	           }
+	        }
+	    }
+
+	    stage('UNIT TEST') {
+            steps{
+                sh 'mvn test'
+            }
+        }
+
+        stage('Checkstyle Analysis') {
+            steps{
+                sh 'mvn checkstyle:checkstyle'
+            }
+        }
+
+
+	
+
+	    
+	}
+}
