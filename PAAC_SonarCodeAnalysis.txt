@@ -42,12 +42,13 @@ pipeline {
 
         stage('Sonar Code analysis') {
           environment {
-           scannerHome = tool 'sonar8.0';
+           scannerHome = tool 'SonarQube-Scannner';  # toolname same hona chiayyye
           }
 
           steps{
-            withSonarQubeEnv('sonarserver') { 
-              sh '''${scannerHome}/bin/sonar-scanner \
+            withSonarQubeEnv('SonarQube-Server') #Same SonarQube servers onstalltion name
+			{ 
+              sh '''${scannerHome}/bin/sonar-scanner\  #same as sonarqube instace
                   -Dsonar.projectKey=vprofile \
   		  -Dsonar.projectName=vprofile \
                   -Dsonar.projectVersion=1.0 \
